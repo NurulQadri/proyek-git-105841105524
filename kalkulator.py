@@ -5,6 +5,8 @@ def tampilkan_menu():
     print("\n=== KALKULATOR ===")
     print("1. Tambah")
     print("2. Kurang")
+    print("3. Kali")
+    print("4. Bagi")
     print("0. Keluar")
 
 
@@ -14,6 +16,16 @@ def tambah(a, b):
 
 def kurang(a, b):
     return a - b
+
+
+def kali(a, b):
+    return a * b
+
+
+def bagi(a, b):
+    if b == 0:
+        return "Error: pembagian dengan nol"
+    return a / b
 
 
 def main():
@@ -31,6 +43,14 @@ def main():
             a = float(input("Angka pertama: "))
             b = float(input("Angka kedua: "))
             print("Hasil:", kurang(a, b))
+        elif pilihan == "3":
+            a = float(input("Angka pertama: "))
+            b = float(input("Angka kedua: "))
+            print("Hasil:", kali(a, b))
+        elif pilihan == "4":
+            a = float(input("Angka pertama: "))
+            b = float(input("Angka kedua: "))
+            print("Hasil:", bagi(a, b))
         else:
             print("Menu tidak dikenal")
 

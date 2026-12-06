@@ -1,5 +1,7 @@
 # kalkulator.py - Kalkulator interaktif
 
+riwayat = []
+
 
 def tampilkan_menu():
     print("\n=== KALKULATOR ===")
@@ -7,6 +9,7 @@ def tampilkan_menu():
     print("2. Kurang")
     print("3. Kali")
     print("4. Bagi")
+    print("5. Riwayat")
     print("0. Keluar")
 
 
@@ -37,6 +40,18 @@ def baca_angka(pesan):
             print("Input harus berupa angka, coba lagi.")
 
 
+def catat(operasi, a, b, hasil):
+    riwayat.append(f"{a} {operasi} {b} = {hasil}")
+
+
+def tampilkan_riwayat():
+    if not riwayat:
+        print("Riwayat masih kosong.")
+        return
+    for nomor, baris in enumerate(riwayat, start=1):
+        print(f"{nomor}. {baris}")
+
+
 def main():
     while True:
         tampilkan_menu()
@@ -47,19 +62,29 @@ def main():
         elif pilihan == "1":
             a = baca_angka("Angka pertama: ")
             b = baca_angka("Angka kedua: ")
-            print("Hasil:", tambah(a, b))
+            hasil = tambah(a, b)
+            catat("+", a, b, hasil)
+            print("Hasil:", hasil)
         elif pilihan == "2":
             a = baca_angka("Angka pertama: ")
             b = baca_angka("Angka kedua: ")
-            print("Hasil:", kurang(a, b))
+            hasil = kurang(a, b)
+            catat("-", a, b, hasil)
+            print("Hasil:", hasil)
         elif pilihan == "3":
             a = baca_angka("Angka pertama: ")
             b = baca_angka("Angka kedua: ")
-            print("Hasil:", kali(a, b))
+            hasil = kali(a, b)
+            catat("x", a, b, hasil)
+            print("Hasil:", hasil)
         elif pilihan == "4":
             a = baca_angka("Angka pertama: ")
             b = baca_angka("Angka kedua: ")
-            print("Hasil:", bagi(a, b))
+            hasil = bagi(a, b)
+            catat(":", a, b, hasil)
+            print("Hasil:", hasil)
+        elif pilihan == "5":
+            tampilkan_riwayat()
         else:
             print("Menu tidak dikenal")
 

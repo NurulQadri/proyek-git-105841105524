@@ -46,7 +46,7 @@ def catat(operasi, a, b, hasil):
 
 def tampilkan_riwayat():
     if not riwayat:
-        print("Belum ada riwayat.")
+        print("Riwayat masih kosong.")
         return
     for nomor, baris in enumerate(riwayat, start=1):
         print(f"{nomor}. {baris}")

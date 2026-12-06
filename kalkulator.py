@@ -28,6 +28,15 @@ def bagi(a, b):
     return a / b
 
 
+def baca_angka(pesan):
+    while True:
+        teks = input(pesan).strip()
+        try:
+            return float(teks)
+        except ValueError:
+            print("Input harus berupa angka, coba lagi.")
+
+
 def main():
     while True:
         tampilkan_menu()
@@ -36,20 +45,20 @@ def main():
             print("Terima kasih!")
             break
         elif pilihan == "1":
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = baca_angka("Angka pertama: ")
+            b = baca_angka("Angka kedua: ")
             print("Hasil:", tambah(a, b))
         elif pilihan == "2":
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = baca_angka("Angka pertama: ")
+            b = baca_angka("Angka kedua: ")
             print("Hasil:", kurang(a, b))
         elif pilihan == "3":
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = baca_angka("Angka pertama: ")
+            b = baca_angka("Angka kedua: ")
             print("Hasil:", kali(a, b))
         elif pilihan == "4":
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = baca_angka("Angka pertama: ")
+            b = baca_angka("Angka kedua: ")
             print("Hasil:", bagi(a, b))
         else:
             print("Menu tidak dikenal")
